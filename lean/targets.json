@@ -24,6 +24,30 @@
           "value": "该结果区分了正可分动力学的端点可达性与分解为两个非幺正量子信道的性质。一个量子比特信道即可否定原文所问的有限维包含关系。"
         }
       },
+      "review": {
+        "boundary_cases": "The zero-dimensional system is excluded. Zero duration retains the identity, and strict time comparison only requires the earlier map to be invertible. A singular final endpoint can occur or be approached in the closure. Infinite-time limits, when they exist, also lie in that closure.",
+        "correspondence": {
+          "conclusion": "The entire universal implication is negated. A single finite-dimensional channel in the positive-divisibility class and outside the ordinary-divisibility class suffices, and the paper gives one in dimension two.",
+          "correspondence": "The outer negation and dimension guard enclose the same channel implication as the manuscript. The channel predicate corresponds to its restricted universal quantifier, the endpoint closure gives its antecedent, and ordinary divisibility gives its consequent.",
+          "definitions": "The target uses complex-linear channels with trace preservation on every matrix and positive amplifications at every ancillary dimension greater than one. Ordinary divisibility includes the unitary branch. Positive divisibility tests positive trace-preserving propagators and takes the closure of dynamical endpoints.",
+          "hypotheses": "The system dimension is a positive integer. A comparison path is continuous in matrix-unit coordinates on a closed time interval starting at the identity, is a channel at every time in the interval, and has a positive trace-preserving propagator for each strictly ordered time pair. In the printed composition order, the later map is applied before the inverse of the earlier map.",
+          "reviewer": "site-review-Cu6hsOxahhBXrpGcvSilBGs0FZKsXBFqqH0K0646el8",
+          "scope": "This is the original inclusion direction. The qubit example answers it across finite dimensions. The higher-dimensional entanglement-breaking question in the abstract and the general qubit criteria are separate results.",
+          "source_statement": "The authors explicitly ask about inclusion of the positively divisible channel class in the ordinary divisible class in Section Two, subsection Three, immediately after Equation Two. Page Nine answers the question with a Pauli channel, and the summary on page Twelve repeats the negative answer."
+        },
+        "dependencies": "The target imports Mathlib for matrix operations, complex-linear maps, continuity and closure. The written answer uses the qubit determinant criterion in Equation Eight and the Pauli face application of Wolf and Cirac, with Theorems Twenty-Five and Twenty-Three cited for the respective steps.",
+        "domains": "All channel arguments and tested inputs are complex matrices, including matrices without positivity or normalization in the trace condition. The positive system dimension, positive ancillary dimensions greater than one, and real times in each comparison interval match the manuscript.",
+        "evidence": {
+          "audit_sha256": "ca2b76b56c083d0f196077f41420aef3da2adc73cb85086a24dd149b2a4e6ae5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9352277fd562c70c80d0219f14883e1313858c33e68e78520686c7e9be89dced"
+        },
+        "nonvacuity": "The identity is an admissible endpoint and an ordinarily divisible channel. Page Nine gives a nonunitary qubit channel with a positive determinant in the relative interior of a Pauli tetrahedron face. The paper uses this channel to show that positive divisibility can coexist with ordinary indivisibility.",
+        "preparer": "site-publication-aae22b57ff7e0408ed08cf00ab29945b75ce8dec",
+        "reviewer": "site-review-Cu6hsOxahhBXrpGcvSilBGs0FZKsXBFqqH0K0646el8",
+        "source_sha256": "4c5473ed9a12d20839a57c668918463f2b3c19ff7fd1c177d7cf10dd1bcbcd35",
+        "target_digest": "c4a2fa987108ac5b0ace51cdf2ce94f5972fb61f74cfef60e2e5f39ca562de11"
+      },
       "source": {
         "authors": [
           "David Davalos",
@@ -36,7 +60,7 @@
         "revision": "aae22b57ff7e0408ed08cf00ab29945b75ce8dec",
         "sha256": "4c5473ed9a12d20839a57c668918463f2b3c19ff7fd1c177d7cf10dd1bcbcd35"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c4a2fa987108ac5b0ace51cdf2ce94f5972fb61f74cfef60e2e5f39ca562de11"
     }
   }

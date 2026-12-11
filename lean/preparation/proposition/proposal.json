@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $d$, let $M_d(\\mathbb C)$ be the algebra of $d\\times d$ complex matrices. Let $\\mathcal{C}(d)$ consist of the complex-linear trace-preserving maps on this algebra whose amplifications $\\mathrm{id}_k\\otimes\\Phi$ are positive for every integer $k>1$. Positivity means preservation of positive semidefinite matrices. Trace preservation is required on all input matrices.",
+      "id": "finite-channel-domain",
+      "lean_fragment": "  ¬ (∀ d : ℕ, 0 < d →\n    let M := Matrix (Fin d) (Fin d) ℂ\n    let ChannelMap := M →ₗ[ℂ] M\n    let preservesTrace := fun (Φ : ChannelMap) =>\n      ∀ X : M, Matrix.trace (Φ X) = Matrix.trace X",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $d$, let $M_d(\\mathbb C)$ be the algebra of $d\\times d$ complex matrices. Let $\\mathcal{C}(d)$ consist of the complex-linear trace-preserving maps on this algebra whose amplifications $\\mathrm{id}_k\\otimes\\Phi$ are positive for every integer $k>1$. Positivity means preservation of positive semidefinite matrices. Trace preservation is required on all input matrices.",
+      "id": "complete-positivity",
+      "lean_fragment": "    let amplify := fun (k : ℕ) (Φ : ChannelMap)\n        (X : Matrix (Fin k × Fin d) (Fin k × Fin d) ℂ) =>\n      Matrix.of (fun (row col : Fin k × Fin d) =>\n        Φ (Matrix.of (fun (i j : Fin d) => X (row.1, i) (col.1, j))) row.2 col.2)\n    let isChannel := fun (Φ : ChannelMap) =>\n      preservesTrace Φ ∧\n        (∀ (k : ℕ) (X : Matrix (Fin k × Fin d) (Fin k × Fin d) ℂ),\n          1 < k → X.PosSemidef → (amplify k Φ X).PosSemidef)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Under the paper's convention, $\\Phi\\in\\mathcal{C}_{\\mathrm{div}}(d)$ if $\\Phi$ is a unitary conjugation or if $\\Phi=\\Phi_1\\circ\\Phi_2$ for two channels in $\\mathcal{C}(d)$ that are both nonunitary. A unitary conjugation has the form $X\\mapsto UXU^\\dagger$ with $U^\\dagger U=UU^\\dagger=I$.",
+      "id": "ordinary-divisibility",
+      "lean_fragment": "    let isUnitaryChannel := fun (Φ : ChannelMap) =>\n      ∃ U : M, U * Matrix.conjTranspose U = 1 ∧ Matrix.conjTranspose U * U = 1 ∧\n        ∀ X : M, Φ X = U * X * Matrix.conjTranspose U\n    let isDivisible := fun (Φ : ChannelMap) =>\n      isUnitaryChannel Φ ∨\n        (∃ Φ₁ Φ₂ : ChannelMap, isChannel Φ₁ ∧ isChannel Φ₂ ∧\n          ¬ isUnitaryChannel Φ₁ ∧ ¬ isUnitaryChannel Φ₂ ∧ Φ = Φ₁.comp Φ₂)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each real $T\\geq 0$, take continuous paths $\\Lambda:[0,T]\\to\\mathcal{C}(d)$ with $\\Lambda_0=\\mathrm{id}$. For every pair of real times $0\\leq t<s\\leq T$, require the propagator $\\Lambda_t^{-1}\\circ\\Lambda_s$, in the composition order printed in the paper, to exist and be positive and trace preserving. The class $\\mathcal{C}^{\\mathrm P}(d)$ consists of channels in the closure of all such finite-time endpoints $\\Lambda_T$. Continuity and closure use the usual topology in matrix-unit coordinates. The closure includes infinite-time limits whenever they exist.",
+      "id": "dynamical-path",
+      "lean_fragment": "    let transferMatrix := fun (Φ : ChannelMap) =>\n      Matrix.of (fun (output input : Fin d × Fin d) =>\n        Φ (Matrix.single input.1 input.2 (1 : ℂ)) output.1 output.2)\n    let positiveDivisibleOn := fun (T : ℝ) (trajectory : ℝ → ChannelMap) =>\n      trajectory 0 = LinearMap.id ∧\n        (∀ t : ℝ, 0 ≤ t → t ≤ T → isChannel (trajectory t)) ∧\n        ContinuousOn (fun t => transferMatrix (trajectory t)) (Set.Icc 0 T) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each real $T\\geq 0$, take continuous paths $\\Lambda:[0,T]\\to\\mathcal{C}(d)$ with $\\Lambda_0=\\mathrm{id}$. For every pair of real times $0\\leq t<s\\leq T$, require the propagator $\\Lambda_t^{-1}\\circ\\Lambda_s$, in the composition order printed in the paper, to exist and be positive and trace preserving. The class $\\mathcal{C}^{\\mathrm P}(d)$ consists of channels in the closure of all such finite-time endpoints $\\Lambda_T$. Continuity and closure use the usual topology in matrix-unit coordinates. The closure includes infinite-time limits whenever they exist.",
+      "id": "positive-propagators",
+      "lean_fragment": "    let positiveDivisibleOn := fun (T : ℝ) (trajectory : ℝ → ChannelMap) =>\n      trajectory 0 = LinearMap.id ∧\n        (∀ t : ℝ, 0 ≤ t → t ≤ T → isChannel (trajectory t)) ∧\n        ContinuousOn (fun t => transferMatrix (trajectory t)) (Set.Icc 0 T) ∧\n        (∀ t s : ℝ, 0 ≤ t → t < s → s ≤ T →\n          ∃ F : M ≃ₗ[ℂ] M, F.toLinearMap = trajectory t ∧\n            positiveTracePreserving (F.symm.toLinearMap.comp (trajectory s)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each real $T\\geq 0$, take continuous paths $\\Lambda:[0,T]\\to\\mathcal{C}(d)$ with $\\Lambda_0=\\mathrm{id}$. For every pair of real times $0\\leq t<s\\leq T$, require the propagator $\\Lambda_t^{-1}\\circ\\Lambda_s$, in the composition order printed in the paper, to exist and be positive and trace preserving. The class $\\mathcal{C}^{\\mathrm P}(d)$ consists of channels in the closure of all such finite-time endpoints $\\Lambda_T$. Continuity and closure use the usual topology in matrix-unit coordinates. The closure includes infinite-time limits whenever they exist.",
+      "id": "endpoint-closure",
+      "lean_fragment": "    let endpointClosure := closure {A |\n      ∃ T : ℝ, 0 ≤ T ∧ ∃ trajectory : ℝ → ChannelMap,\n        positiveDivisibleOn T trajectory ∧ A = transferMatrix (trajectory T)}\n    ∀ Φ : ChannelMap, isChannel Φ → transferMatrix Φ ∈ endpointClosure → isDivisible Φ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Davalos, Ziman, and Pineda ask whether positive divisibility of a quantum channel implies ordinary divisibility. Prove their negative answer to the inclusion question over finite dimensions:\n$$\n\\neg\\Bigl[\\forall d\\in\\mathbb{N}_{>0},\\ \\forall\\Phi\\in\\mathcal{C}(d),\\\n\\Phi\\in\\mathcal{C}^{\\mathrm P}(d)\\ \\Longrightarrow\\\n\\Phi\\in\\mathcal{C}_{\\mathrm{div}}(d)\\Bigr].\n$$",
+      "id": "negative-inclusion",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ¬ (∀ d : ℕ, 0 < d →\n    let M := Matrix (Fin d) (Fin d) ℂ\n    let ChannelMap := M →ₗ[ℂ] M\n    let preservesTrace := fun (Φ : ChannelMap) =>\n      ∀ X : M, Matrix.trace (Φ X) = Matrix.trace X\n    let amplify := fun (k : ℕ) (Φ : ChannelMap)\n        (X : Matrix (Fin k × Fin d) (Fin k × Fin d) ℂ) =>\n      Matrix.of (fun (row col : Fin k × Fin d) =>\n        Φ (Matrix.of (fun (i j : Fin d) => X (row.1, i) (col.1, j))) row.2 col.2)\n    let isChannel := fun (Φ : ChannelMap) =>\n      preservesTrace Φ ∧\n        (∀ (k : ℕ) (X : Matrix (Fin k × Fin d) (Fin k × Fin d) ℂ),\n          1 < k → X.PosSemidef → (amplify k Φ X).PosSemidef)\n    let positiveTracePreserving := fun (Φ : ChannelMap) =>\n      preservesTrace Φ ∧ (∀ X : M, X.PosSemidef → (Φ X).PosSemidef)\n    let isUnitaryChannel := fun (Φ : ChannelMap) =>\n      ∃ U : M, U * Matrix.conjTranspose U = 1 ∧ Matrix.conjTranspose U * U = 1 ∧\n        ∀ X : M, Φ X = U * X * Matrix.conjTranspose U\n    let isDivisible := fun (Φ : ChannelMap) =>\n      isUnitaryChannel Φ ∨\n        (∃ Φ₁ Φ₂ : ChannelMap, isChannel Φ₁ ∧ isChannel Φ₂ ∧\n          ¬ isUnitaryChannel Φ₁ ∧ ¬ isUnitaryChannel Φ₂ ∧ Φ = Φ₁.comp Φ₂)\n    let transferMatrix := fun (Φ : ChannelMap) =>\n      Matrix.of (fun (output input : Fin d × Fin d) =>\n        Φ (Matrix.single input.1 input.2 (1 : ℂ)) output.1 output.2)\n    let positiveDivisibleOn := fun (T : ℝ) (trajectory : ℝ → ChannelMap) =>\n      trajectory 0 = LinearMap.id ∧\n        (∀ t : ℝ, 0 ≤ t → t ≤ T → isChannel (trajectory t)) ∧\n        ContinuousOn (fun t => transferMatrix (trajectory t)) (Set.Icc 0 T) ∧\n        (∀ t s : ℝ, 0 ≤ t → t < s → s ≤ T →\n          ∃ F : M ≃ₗ[ℂ] M, F.toLinearMap = trajectory t ∧\n            positiveTracePreserving (F.symm.toLinearMap.comp (trajectory s)))\n    let endpointClosure := closure {A |\n      ∃ T : ℝ, 0 ≤ T ∧ ∃ trajectory : ℝ → ChannelMap,\n        positiveDivisibleOn T trajectory ∧ A = transferMatrix (trajectory T)}\n    ∀ Φ : ChannelMap, isChannel Φ → transferMatrix Φ ∈ endpointClosure → isDivisible Φ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-aae22b57ff7e0408ed08cf00ab29945b75ce8dec",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the negative answer to the finite-dimensional inclusion question. It specifies positive divisibility by an endpoint closure and retains the original convention that unitary channels count as ordinarily divisible.",
+      "credit": "David Davalos, Mario Ziman, and Carlos Pineda pose the question and give the Pauli channel counterexample in their paper. Michael M. Wolf and J. I. Cirac supplied the qubit divisibility results cited in the argument.",
+      "motivation": "Positive divisibility asks whether a channel can be reached or approximated by dynamics whose intermediate propagators are positive and trace preserving. Ordinary divisibility asks whether a channel is unitary or has two nonunitary quantum channel factors. The qubit counterexample shows that the first property does not imply the second.",
+      "statement": "Davalos, Ziman, and Pineda ask whether positive divisibility of a quantum channel implies ordinary divisibility. Prove their negative answer to the inclusion question over finite dimensions:\n$$\n\\neg\\Bigl[\\forall d\\in\\mathbb{N}_{>0},\\ \\forall\\Phi\\in\\mathcal{C}(d),\\\n\\Phi\\in\\mathcal{C}^{\\mathrm P}(d)\\ \\Longrightarrow\\\n\\Phi\\in\\mathcal{C}_{\\mathrm{div}}(d)\\Bigr].\n$$\nThe authors give a counterexample at $d=2$. Its matrix in the ordered Pauli basis is $\\operatorname{diag}(1,\\tfrac{4}{5},\\tfrac{4}{5},\\tfrac{3}{5})$.",
+      "title": "Positive divisibility does not imply ordinary divisibility of quantum channels"
+    },
+    "zh": {
+      "contribution": "Lean 目标陈述有限维包含关系的否定，采用动力学有限端点的闭包刻画正可分信道，并保留原文把幺正信道计为通常可分解的约定。",
+      "credit": "David Davalos、Mario Ziman 和 Carlos Pineda 在同一篇论文中提出该问题并给出泡利信道反例。论证所引用的量子比特可分性判据来自 Michael M. Wolf 和 J. I. Cirac。",
+      "motivation": "正可分性关心能否用中间传播映射为正且保迹的动力学实现或逼近给定信道。通常可分解性关心信道是否为幺正信道，或能否分解成两个非幺正量子信道。一个量子比特反例表明前者不蕴涵后者。",
+      "statement": "Davalos、Ziman 和 Pineda 问，量子信道的正可分性是否蕴涵通常可分解性。证明原文对这一有限维包含关系的否定答案：\n$$\n\\neg\\Bigl[\\forall d\\in\\mathbb{N}_{>0},\\ \\forall\\Phi\\in\\mathcal{C}(d),\\\n\\Phi\\in\\mathcal{C}^{\\mathrm P}(d)\\ \\Longrightarrow\\\n\\Phi\\in\\mathcal{C}_{\\mathrm{div}}(d)\\Bigr].\n$$\n作者给出维数 $d=2$ 的反例。该信道在按单位矩阵和泡利矩阵排列的基下的表示矩阵为 $\\operatorname{diag}(1,\\tfrac{4}{5},\\tfrac{4}{5},\\tfrac{3}{5})$。",
+      "title": "量子信道的正可分性不蕴涵通常可分解性"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-093932-3A18-PositiveDivisibilityDoesNotImplyQuantumChannelDivisibility",
+  "review_scope": {
+    "boundary_cases": "The zero-dimensional system is excluded. Zero duration retains the identity, and strict time comparison only requires the earlier map to be invertible. A singular final endpoint can occur or be approached in the closure. Infinite-time limits, when they exist, also lie in that closure.",
+    "correspondence": {
+      "conclusion": "The entire universal implication is negated. A single finite-dimensional channel in the positive-divisibility class and outside the ordinary-divisibility class suffices, and the paper gives one in dimension two.",
+      "correspondence": "The outer negation and dimension guard enclose the same channel implication as the manuscript. The channel predicate corresponds to its restricted universal quantifier, the endpoint closure gives its antecedent, and ordinary divisibility gives its consequent.",
+      "definitions": "The target uses complex-linear channels with trace preservation on every matrix and positive amplifications at every ancillary dimension greater than one. Ordinary divisibility includes the unitary branch. Positive divisibility tests positive trace-preserving propagators and takes the closure of dynamical endpoints.",
+      "hypotheses": "The system dimension is a positive integer. A comparison path is continuous in matrix-unit coordinates on a closed time interval starting at the identity, is a channel at every time in the interval, and has a positive trace-preserving propagator for each strictly ordered time pair. In the printed composition order, the later map is applied before the inverse of the earlier map.",
+      "reviewer": "site-review-Cu6hsOxahhBXrpGcvSilBGs0FZKsXBFqqH0K0646el8",
+      "scope": "This is the original inclusion direction. The qubit example answers it across finite dimensions. The higher-dimensional entanglement-breaking question in the abstract and the general qubit criteria are separate results.",
+      "source_statement": "The authors explicitly ask about inclusion of the positively divisible channel class in the ordinary divisible class in Section Two, subsection Three, immediately after Equation Two. Page Nine answers the question with a Pauli channel, and the summary on page Twelve repeats the negative answer."
+    },
+    "dependencies": "The target imports Mathlib for matrix operations, complex-linear maps, continuity and closure. The written answer uses the qubit determinant criterion in Equation Eight and the Pauli face application of Wolf and Cirac, with Theorems Twenty-Five and Twenty-Three cited for the respective steps.",
+    "domains": "All channel arguments and tested inputs are complex matrices, including matrices without positivity or normalization in the trace condition. The positive system dimension, positive ancillary dimensions greater than one, and real times in each comparison interval match the manuscript.",
+    "nonvacuity": "The identity is an admissible endpoint and an ordinarily divisible channel. Page Nine gives a nonunitary qubit channel with a positive determinant in the relative interior of a Pauli tetrahedron face. The paper uses this channel to show that positive divisibility can coexist with ordinary indivisibility.",
+    "preparer": "site-publication-aae22b57ff7e0408ed08cf00ab29945b75ce8dec",
+    "reviewer": "site-review-Cu6hsOxahhBXrpGcvSilBGs0FZKsXBFqqH0K0646el8",
+    "source_sha256": "4c5473ed9a12d20839a57c668918463f2b3c19ff7fd1c177d7cf10dd1bcbcd35",
+    "target_digest": "c4a2fa987108ac5b0ace51cdf2ce94f5972fb61f74cfef60e2e5f39ca562de11"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "David Davalos",
+      "Mario Ziman",
+      "Carlos Pineda"
+    ],
+    "locator": "Section Two, subsections Two point One and Two point Two, pages Two and Three, for the definitions. Section Two, subsection Two point Three, immediately after Equation Two, page Three, for the question. Section Three, subsection Three point Two, Equation Eight, page Five, and the end of subsection Three point Three, page Nine, for the qubit criterion and counterexample. Section Five, page Twelve, summarizes the answer.",
+    "path": "README.md",
+    "prior_credit": "David Davalos, Mario Ziman, and Carlos Pineda pose the inclusion question and give the Pauli channel counterexample in the same paper. For the qubit membership criterion and the indivisibility of the Pauli tetrahedron faces, the authors cite the results of Michael M. Wolf and J. Ignacio Cirac.",
+    "revision": "aae22b57ff7e0408ed08cf00ab29945b75ce8dec",
+    "sha256": "4c5473ed9a12d20839a57c668918463f2b3c19ff7fd1c177d7cf10dd1bcbcd35"
+  },
+  "source_digest": "4c5473ed9a12d20839a57c668918463f2b3c19ff7fd1c177d7cf10dd1bcbcd35",
+  "sources": {
+    "README.md": {
+      "sha256": "4c5473ed9a12d20839a57c668918463f2b3c19ff7fd1c177d7cf10dd1bcbcd35"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ¬ (∀ d : ℕ, 0 < d →\n    let M := Matrix (Fin d) (Fin d) ℂ\n    let ChannelMap := M →ₗ[ℂ] M\n    let preservesTrace := fun (Φ : ChannelMap) =>\n      ∀ X : M, Matrix.trace (Φ X) = Matrix.trace X\n    let amplify := fun (k : ℕ) (Φ : ChannelMap)\n        (X : Matrix (Fin k × Fin d) (Fin k × Fin d) ℂ) =>\n      Matrix.of (fun (row col : Fin k × Fin d) =>\n        Φ (Matrix.of (fun (i j : Fin d) => X (row.1, i) (col.1, j))) row.2 col.2)\n    let isChannel := fun (Φ : ChannelMap) =>\n      preservesTrace Φ ∧\n        (∀ (k : ℕ) (X : Matrix (Fin k × Fin d) (Fin k × Fin d) ℂ),\n          1 < k → X.PosSemidef → (amplify k Φ X).PosSemidef)\n    let positiveTracePreserving := fun (Φ : ChannelMap) =>\n      preservesTrace Φ ∧ (∀ X : M, X.PosSemidef → (Φ X).PosSemidef)\n    let isUnitaryChannel := fun (Φ : ChannelMap) =>\n      ∃ U : M, U * Matrix.conjTranspose U = 1 ∧ Matrix.conjTranspose U * U = 1 ∧\n        ∀ X : M, Φ X = U * X * Matrix.conjTranspose U\n    let isDivisible := fun (Φ : ChannelMap) =>\n      isUnitaryChannel Φ ∨\n        (∃ Φ₁ Φ₂ : ChannelMap, isChannel Φ₁ ∧ isChannel Φ₂ ∧\n          ¬ isUnitaryChannel Φ₁ ∧ ¬ isUnitaryChannel Φ₂ ∧ Φ = Φ₁.comp Φ₂)\n    let transferMatrix := fun (Φ : ChannelMap) =>\n      Matrix.of (fun (output input : Fin d × Fin d) =>\n        Φ (Matrix.single input.1 input.2 (1 : ℂ)) output.1 output.2)\n    let positiveDivisibleOn := fun (T : ℝ) (trajectory : ℝ → ChannelMap) =>\n      trajectory 0 = LinearMap.id ∧\n        (∀ t : ℝ, 0 ≤ t → t ≤ T → isChannel (trajectory t)) ∧\n        ContinuousOn (fun t => transferMatrix (trajectory t)) (Set.Icc 0 T) ∧\n        (∀ t s : ℝ, 0 ≤ t → t < s → s ≤ T →\n          ∃ F : M ≃ₗ[ℂ] M, F.toLinearMap = trajectory t ∧\n            positiveTracePreserving (F.symm.toLinearMap.comp (trajectory s)))\n    let endpointClosure := closure {A |\n      ∃ T : ℝ, 0 ≤ T ∧ ∃ trajectory : ℝ → ChannelMap,\n        positiveDivisibleOn T trajectory ∧ A = transferMatrix (trajectory T)}\n    ∀ Φ : ChannelMap, isChannel Φ → transferMatrix Φ ∈ endpointClosure → isDivisible Φ)\n",
+    "state": "preparing",
+    "target_digest": "c4a2fa987108ac5b0ace51cdf2ce94f5972fb61f74cfef60e2e5f39ca562de11"
+  },
+  "target_id": "proposition"
+}
