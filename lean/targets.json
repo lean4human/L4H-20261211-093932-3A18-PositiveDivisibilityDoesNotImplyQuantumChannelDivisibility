@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-093932-3A18-PositiveDivisibilityDoesNotImplyQuantumChannelDivisibility",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Davalos, Ziman, and Pineda ask whether positive divisibility of a quantum channel implies ordinary divisibility. Prove their negative answer to the inclusion question over finite dimensions:\n$$\n\\neg\\Bigl[\\forall d\\in\\mathbb{N}_{>0},\\ \\forall\\Phi\\in\\mathcal{C}(d),\\\n\\Phi\\in\\mathcal{C}^{\\mathrm P}(d)\\ \\Longrightarrow\\\n\\Phi\\in\\mathcal{C}_{\\mathrm{div}}(d)\\Bigr].\n$$\nThe authors give a counterexample at $d=2$. Its matrix in the ordered Pauli basis is $\\operatorname{diag}(1,\\tfrac{4}{5},\\tfrac{4}{5},\\tfrac{3}{5})$.",
+          "title": "Positive divisibility does not imply ordinary divisibility of quantum channels",
+          "value": "This result distinguishes reachability under positive divisible dynamics from decomposability into two nonunitary quantum channels. A qubit channel refutes the proposed inclusion in finite dimensions."
+        },
+        "zh": {
+          "statement": "Davalos、Ziman 和 Pineda 问，量子信道的正可分性是否蕴涵通常可分解性。证明原文对这一有限维包含关系的否定答案：\n$$\n\\neg\\Bigl[\\forall d\\in\\mathbb{N}_{>0},\\ \\forall\\Phi\\in\\mathcal{C}(d),\\\n\\Phi\\in\\mathcal{C}^{\\mathrm P}(d)\\ \\Longrightarrow\\\n\\Phi\\in\\mathcal{C}_{\\mathrm{div}}(d)\\Bigr].\n$$\n作者给出维数 $d=2$ 的反例。该信道在按单位矩阵和泡利矩阵排列的基下的表示矩阵为 $\\operatorname{diag}(1,\\tfrac{4}{5},\\tfrac{4}{5},\\tfrac{3}{5})$。",
+          "title": "量子信道的正可分性不蕴涵通常可分解性",
+          "value": "该结果区分了正可分动力学的端点可达性与分解为两个非幺正量子信道的性质。一个量子比特信道即可否定原文所问的有限维包含关系。"
+        }
+      },
+      "source": {
+        "authors": [
+          "David Davalos",
+          "Mario Ziman",
+          "Carlos Pineda"
+        ],
+        "locator": "Section Two, subsections Two point One and Two point Two, pages Two and Three, for the definitions. Section Two, subsection Two point Three, immediately after Equation Two, page Three, for the question. Section Three, subsection Three point Two, Equation Eight, page Five, and the end of subsection Three point Three, page Nine, for the qubit criterion and counterexample. Section Five, page Twelve, summarizes the answer.",
+        "path": "README.md",
+        "prior_credit": "David Davalos, Mario Ziman, and Carlos Pineda pose the inclusion question and give the Pauli channel counterexample in the same paper. For the qubit membership criterion and the indivisibility of the Pauli tetrahedron faces, the authors cite the results of Michael M. Wolf and J. Ignacio Cirac.",
+        "revision": "aae22b57ff7e0408ed08cf00ab29945b75ce8dec",
+        "sha256": "4c5473ed9a12d20839a57c668918463f2b3c19ff7fd1c177d7cf10dd1bcbcd35"
+      },
+      "state": "preparing",
+      "target_digest": "c4a2fa987108ac5b0ace51cdf2ce94f5972fb61f74cfef60e2e5f39ca562de11"
+    }
+  }
 }
