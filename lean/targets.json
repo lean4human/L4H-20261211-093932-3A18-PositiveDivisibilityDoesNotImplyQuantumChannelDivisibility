@@ -33,11 +33,11 @@
         "locator": "Section Two, subsections Two point One and Two point Two, pages Two and Three, for the definitions. Section Two, subsection Two point Three, immediately after Equation Two, page Three, for the question. Section Three, subsection Three point Two, Equation Eight, page Five, and the end of subsection Three point Three, page Nine, for the qubit criterion and counterexample. Section Five, page Twelve, summarizes the answer.",
         "path": "README.md",
         "prior_credit": "David Davalos, Mario Ziman, and Carlos Pineda pose the inclusion question and give the Pauli channel counterexample in the same paper. For the qubit membership criterion and the indivisibility of the Pauli tetrahedron faces, the authors cite the results of Michael M. Wolf and J. Ignacio Cirac.",
-        "revision": "aae22b57ff7e0408ed08cf00ab29945b75ce8dec",
-        "sha256": "4c5473ed9a12d20839a57c668918463f2b3c19ff7fd1c177d7cf10dd1bcbcd35"
+        "revision": "452c0c428a3b7b4400e41215ab03fbd4ce1559e9",
+        "sha256": "a3e253e1169c7774021573957a9557644748e82c448584771539bf859ddd3637"
       },
       "state": "preparing",
-      "target_digest": "c4a2fa987108ac5b0ace51cdf2ce94f5972fb61f74cfef60e2e5f39ca562de11"
+      "target_digest": "7b800df37ae354dfdaa1e77bf8ffee1cced5c3c352e17d2403d64aa6280a6ccb"
     }
   }
 }
