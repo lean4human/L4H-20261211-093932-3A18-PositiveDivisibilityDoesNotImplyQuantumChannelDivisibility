@@ -1,5 +1,6 @@
 import Mathlib
 
+open scoped ComplexOrder in
 def wishpool_target_prop : Prop :=
   ¬ (∀ d : ℕ, 0 < d →
     let M := Matrix (Fin d) (Fin d) ℂ
