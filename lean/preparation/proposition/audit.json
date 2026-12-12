@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one is included and dimension zero is excluded. The matrix quantifier covers zero and arbitrary complex input matrices.",
+      "clause": "finite-channel-domain",
+      "conclusion": "The trace predicate compares the trace of each output with that of its own input. This predicate is used both for channel membership and for positive propagators.",
+      "definitions": "The full algebra of linear operators on a complex Hilbert space of the given finite dimension is written as square complex matrices, and channel candidates are complex-linear endomorphisms.",
+      "dependencies": "The matrix and complex-linear map types, finite indices, and matrix trace are available from Mathlib in the frozen declaration.",
+      "hypotheses": "The dimension is strictly positive. The trace equality is imposed on the channel candidate without restricting its inputs to density matrices or positive matrices.",
+      "nonvacuity": "The identity at every positive dimension preserves trace, so the test ranges over an inhabited class of CPTP channels.",
+      "quantifiers": "The outer universal ranges over every natural dimension with a strict positive guard. The trace equation quantifies over every complex matrix of the chosen size.",
+      "scope_and_credit": "Davalos, Ziman, and Pineda define the underlying finite-dimensional operator space and all-input trace preservation in Section Two, subsection One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source starts with ancillary size two. One-positivity also follows by using a positive block with zeros elsewhere at size two and then restricting to its corresponding output block.",
+      "clause": "complete-positivity",
+      "conclusion": "The amplification therefore meets the paper’s channel condition at every indicated ancillary size. The same scoped complex order gives the usual nonnegative quadratic form for positive propagators.",
+      "definitions": "The amplification applies the same complex-linear map to each block indexed by the ancillary row and column, representing identity on the ancilla tensored with the map.",
+      "dependencies": "Mathlib supplies matrix construction and positive semidefiniteness. The scoped complex order is enabled for this declaration and its nonnegative complex scalars are real and nonnegative.",
+      "hypotheses": "Trace preservation is a separate conjunct. Each positive semidefinite input on the product system must have a positive semidefinite output.",
+      "nonvacuity": "The identity channel passes every amplification test because its amplification fixes each input block. The paper gives a nontrivial Pauli channel witness.",
+      "quantifiers": "Every natural ancillary size strictly greater than one and every matrix on the tensor product are quantified universally within the channel predicate.",
+      "scope_and_credit": "Section Two, subsection One defines complete positivity through all positive amplifications. The version change supplies the scoped instance for that predicate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity channel belongs by unitary conjugation. The two-factor branch may use equal factors if they are nonunitary channels and their composition is the given map.",
+      "clause": "ordinary-divisibility",
+      "conclusion": "The factors, when available, act with the second factor first. The disjunction also recognizes a unitary channel as ordinarily divisible under the paper’s convention.",
+      "definitions": "A unitary matrix has both adjoint products equal to the identity. Ordinary divisibility is the disjunction of unitary conjugation and a composition of two nonunitary channels.",
+      "dependencies": "The unitary branch uses the adjoint and matrix multiplication. The second branch uses the same channel predicate and ordinary LinearMap composition.",
+      "hypotheses": "Each factor is separately required to be a channel and to fail the unitary predicate. The factorization equality concerns the original complex-linear map.",
+      "nonvacuity": "The unitary branch is witnessed by the identity. The paper’s Pauli-face example shows why a CPTP map need not lie in either branch.",
+      "quantifiers": "For each map, the unitary case has an existential unitary matrix and a conjugation identity for every input. The factorization case has two existential channel factors of the same dimension.",
+      "scope_and_credit": "Section Two, subsection One explicitly counts unitary channels as divisible. The primary authors invoke Wolf and Cirac for the Pauli face argument in subsection Three point Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At terminal time zero the only constrained value is the identity. Values of the total real-parameter function outside the interval used in the declaration are unrestricted.",
+      "clause": "dynamical-path",
+      "conclusion": "These conditions give the continuous channel-valued curves starting at the identity used in the paper before the separate condition on two-time propagators is imposed.",
+      "definitions": "The matrix-unit coordinates record the output entry of the map applied to each matrix unit. These coordinates represent the usual finite-dimensional topology of the space of linear maps.",
+      "dependencies": "The declaration uses the standard matrix-unit basis, Mathlib continuity on a set, and the closed real interval. The coordinate representation determines the underlying linear map.",
+      "hypotheses": "The path starts at the identity and takes channel values on the full closed interval. Its coordinate matrix is continuous on that interval.",
+      "nonvacuity": "A constant identity trajectory satisfies the initial, channel and continuity conditions for every nonnegative terminal time.",
+      "quantifiers": "Each candidate path has a real time parameter and a nonnegative terminal time. Its channel condition ranges over every real time from zero through the terminal time.",
+      "scope_and_credit": "Section Two, subsection Two supplies the initial condition and channel-valued continuity. The target works with finite restrictions in order to form the endpoint class.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict time inequality omits equal-time pairs. A terminal map can be singular because it never occurs as the earlier map of a tested pair.",
+      "clause": "positive-propagators",
+      "conclusion": "The condition makes the path positively divisible as defined for the intermediate maps. Complete positivity is imposed on the path channels themselves.",
+      "definitions": "The complex-linear equivalence represents the earlier path map. Its inverse is composed after the later path map, implementing the composition as printed in the paper.",
+      "dependencies": "The construction uses the inverse of a Mathlib complex-linear equivalence and the positive semidefinite predicate with the scoped complex order.",
+      "hypotheses": "The resulting propagator must preserve trace on every input matrix and must preserve positive semidefiniteness on unamplified matrices.",
+      "nonvacuity": "The identity path gives the identity propagator at every tested time pair. On a zero-length interval the initial condition still fixes the only channel value.",
+      "quantifiers": "For every pair of real times with zero no later than the earlier time and with the later time strictly later and at most terminal, an inverse of the earlier map is required.",
+      "scope_and_credit": "Section Two, subsection Two writes the inverse of the earlier map on the left of the later map, then requires a positive trace-preserving intermediate map at every strictly ordered pair.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An invertible endpoint permits constant continuation. A singular terminal endpoint is approached by earlier invertible values by continuity and is admitted through closure.",
+      "clause": "endpoint-closure",
+      "conclusion": "Every finite positive-divisible endpoint is admitted, as are its limits under the coordinate topology. An infinite-time limit of such a trajectory is included whenever it exists.",
+      "definitions": "The closure is taken on transfer coordinate matrices of the qualifying endpoints. The final implication tests that membership together with the channel condition.",
+      "dependencies": "Finite-dimensional equivalence of matrix coordinate norms gives the usual topology. Only the previously defined trajectory, endpoint coordinates, and Mathlib closure are needed.",
+      "hypotheses": "An endpoint in the generating set must be the coordinate matrix at its own declared terminal time. The associated trajectory must satisfy all positive-divisibility conditions.",
+      "nonvacuity": "The constant identity trajectory gives an endpoint in every dimension. The generating set is therefore populated before taking the closure.",
+      "quantifiers": "At a fixed positive dimension the endpoint set allows any nonnegative real terminal time and any trajectory meeting the path and propagator conditions.",
+      "scope_and_credit": "The end of subsection Two point Two admits arbitrary approximation and including infinite time. The target represents that convention by closure over finite-time endpoints.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The claim does not require a counterexample at each dimension. The concrete Pauli diagonal is a supplied proof witness and the formal proposition permits any witness.",
+      "clause": "negative-inclusion",
+      "conclusion": "A single such channel at one admissible dimension proves the frozen proposition. The authors supply their example in the Pauli basis at dimension two.",
+      "definitions": "The antecedents are the channel predicate and membership of its transfer matrix in the positive endpoint closure. The consequent is the ordinary divisibility predicate.",
+      "dependencies": "The paper’s argument uses its displayed qubit determinant criterion and the Pauli face case of the ordinary indivisibility criterion, with the cited results of Wolf and Cirac.",
+      "hypotheses": "To witness failure of the implication the map must actually be a channel and lie in the positive endpoint closure while failing ordinary divisibility.",
+      "nonvacuity": "The paper places its qubit witness on a Pauli tetrahedron face and gives it positive determinant, so the two requirements on the counterexample are substantive.",
+      "quantifiers": "One negation surrounds the whole universally quantified implication across all positive natural dimensions and all complex-linear channel candidates at each dimension.",
+      "scope_and_credit": "Davalos, Ziman, and Pineda pose the question after Equation Two and answer it at the end of subsection Three point Three. Their separate entanglement-breaking question uses different conditions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "efe44d062032cae768ab8fb63e6801f05bd1ecd4491aa779a5a3d7cf13cc2d39",
+  "repository": "lean4human/L4H-20261211-093932-3A18-PositiveDivisibilityDoesNotImplyQuantumChannelDivisibility",
+  "reviewer_operation": "site-review-1QlqfwyQtm8F9udgZ2nMe1eksRmRQMELqoRNqFM8r6o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Sections Two point One through Two point Three specify the channel, factorization, dynamics and inclusion question. The frozen manuscript’s three assumptions cover all-input trace preservation, complete positivity, the unitary convention and two nonunitary factors, continuous channel-valued paths from the identity, positive trace-preserving propagators in the printed composition order, and the closure of endpoints. The frozen Lean proposition keeps the positive dimension guard and places the negation around the universal implication. The Pauli example on page nine answers it in dimension two. Section Five confirms nonempty intersection with the indivisible class.",
+  "source_digest": "a3e253e1169c7774021573957a9557644748e82c448584771539bf859ddd3637",
+  "target_id": "proposition"
+}
