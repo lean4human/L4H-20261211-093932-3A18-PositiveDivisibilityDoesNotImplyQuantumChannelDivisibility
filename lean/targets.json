@@ -24,6 +24,30 @@
           "value": "该结果区分了正可分动力学的端点可达性与分解为两个非幺正量子信道的性质。一个量子比特信道即可否定原文所问的有限维包含关系。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension one and terminal time zero are allowed. Two-time propagators are tested at strictly increasing times. Endpoint closure admits limiting or singular terminal channels as described by the source.",
+        "correspondence": {
+          "conclusion": "The negated implication states the existence of a positively divisible channel that is ordinarily indivisible. A single qubit channel is sufficient.",
+          "correspondence": "The frozen target retains the negative direction, strict time ordering and printed composition order. Its scoped complex order gives the conventional meaning of nonnegative complex quadratic forms in both positivity predicates.",
+          "definitions": "The target encodes complex-linear, completely positive, trace-preserving channels, the paper’s unitary-or-two-factor class, and positive divisibility via the closure of endpoints of continuous channel trajectories.",
+          "hypotheses": "The candidate is a channel in a positive finite dimension, and its transfer coordinates are in the positive endpoint closure. Path maps begin at the identity and satisfy the positive trace-preserving propagator condition at all strictly ordered times in the interval.",
+          "reviewer": "site-review-1QlqfwyQtm8F9udgZ2nMe1eksRmRQMELqoRNqFM8r6o",
+          "scope": "The proof obligation is the finite-dimensional noninclusion in the paper. The qubit witness instantiates the dimension. The linked qutrit entanglement-breaking question concerns a separate implication.",
+          "source_statement": "The original authors ask whether the positively divisible class is contained in the ordinarily divisible class after Equation Two on page three. Their qubit counterexample on page nine answers this question in the negative."
+        },
+        "dependencies": "The frozen declaration imports Mathlib and uses complex matrices, finite-dimensional linear maps, positivity, continuity and closure. Section Three cites Wolf and Cirac for the determinant and face criteria used in the written proof.",
+        "domains": "Complex square matrix algebras of arbitrary positive finite dimension, quantum maps given by complex-linear endomorphisms, ancillary matrix algebras of integer size greater than one, and real time intervals beginning at zero.",
+        "evidence": {
+          "audit_sha256": "61801d7d5a40c82925d8df69a1e649ca6cad270508b6d67899e6666fb4325180",
+          "owner_pull_request": 2,
+          "proposal_sha256": "efe44d062032cae768ab8fb63e6801f05bd1ecd4491aa779a5a3d7cf13cc2d39"
+        },
+        "nonvacuity": "Identity channels and constant identity paths populate the relevant channel and endpoint classes. The paper’s Pauli example provides a nontrivial qubit witness to the noninclusion.",
+        "preparer": "site-publication-452c0c428a3b7b4400e41215ab03fbd4ce1559e9",
+        "reviewer": "site-review-1QlqfwyQtm8F9udgZ2nMe1eksRmRQMELqoRNqFM8r6o",
+        "source_sha256": "a3e253e1169c7774021573957a9557644748e82c448584771539bf859ddd3637",
+        "target_digest": "7b800df37ae354dfdaa1e77bf8ffee1cced5c3c352e17d2403d64aa6280a6ccb"
+      },
       "source": {
         "authors": [
           "David Davalos",
@@ -36,7 +60,7 @@
         "revision": "452c0c428a3b7b4400e41215ab03fbd4ce1559e9",
         "sha256": "a3e253e1169c7774021573957a9557644748e82c448584771539bf859ddd3637"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7b800df37ae354dfdaa1e77bf8ffee1cced5c3c352e17d2403d64aa6280a6ccb"
     }
   }
